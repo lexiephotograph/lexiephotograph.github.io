@@ -6,7 +6,7 @@ hasCJKLanguage = true
 timeZone = "Asia/Shanghai"
 enableInlineShortcodes = false
 enableEmoji = false
-rssLimit = 20
+disableKinds = ["rss"]
 summaryLength = 40
 
 [pagination]
@@ -18,9 +18,6 @@ summaryLength = 40
 [taxonomies]
   tag = "tags"
   category = "categories"
-
-[outputs]
-  home = ["HTML", "RSS"]
 
 [sitemap]
   changefreq = "weekly"

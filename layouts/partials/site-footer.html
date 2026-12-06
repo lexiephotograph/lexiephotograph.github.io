@@ -3,11 +3,12 @@
   {{ partial "roll.html" . }}
   <div class="footer-bar label">
     <p>© {{ now.Year }} {{ site.Params.author }}</p>
+    {{ if or site.Params.github site.Params.email }}
     <nav class="footer-links" aria-label="页脚链接" lang="en">
       {{ with site.Params.github }}<a class="wipe" href="{{ . }}" rel="me noopener" target="_blank">GitHub ↗</a>{{ end }}
       {{ with site.Params.email }}<a class="wipe" href="mailto:{{ . }}">Email</a>{{ end }}
-      <a class="wipe" href="{{ site.Home.RelPermalink }}index.xml">RSS</a>
     </nav>
+    {{ end }}
   </div>
 </footer>
 {{ end }}
