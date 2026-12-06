@@ -40,16 +40,6 @@
   text-transform: uppercase;
 }
 
-.mark-zh {
-  font-size: var(--text-xs);
-  letter-spacing: 0.26em;
-  color: var(--ink-2);
-  transition: color var(--dur) var(--ease);
-}
-
-.mark:hover .mark-zh {
-  color: var(--ink);
-}
 
 /* ---------- navigation ---------- */
 

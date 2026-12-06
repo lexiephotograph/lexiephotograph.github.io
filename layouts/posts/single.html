@@ -37,7 +37,7 @@
   <div class="post-main">
     <header class="post-head">
       <h1 class="post-title">{{ .Title }}</h1>
-      {{ with .Params.cover }}
+      {{ with (partial "post-cover.html" .) }}
         <img class="post-cover" src="{{ . }}" alt="" loading="lazy" decoding="async">
       {{ end }}
     </header>

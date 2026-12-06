@@ -10,6 +10,7 @@
 {{ end }}
 {{ $years = $years | uniq | sort }}
 {{ $about := site.GetPage "/about" }}
+{{ $profile := hugo.Data.profile }}
 <div class="stage" data-stage>
   <h1 class="sr-only">{{ site.Params.author }} — 照片与文章</h1>
   <i class="strip-probe" data-probe aria-hidden="true"></i>
@@ -27,7 +28,7 @@
         <div class="card" data-inner>
           <div class="card-body">
             {{ $flow := resources.Get "vendor/pretext.js" | fingerprint "sha256" }}
-            <p class="card-say" lang="en" data-flow="{{ $flow.RelPermalink }}">Jiahe Wu is an AI engineer working on agent harnesses, reinforcement learning and the infrastructure beneath intelligence. <span>Also takes photographs.</span></p>
+            <p class="card-say" data-flow="{{ $flow.RelPermalink }}">{{ site.Params.author }}{{ with $profile.home.tagline }}. <span>{{ . }}</span>{{ end }}</p>
             <p class="card-foot label"><span lang="en">About →</span></p>
           </div>
         </div>
@@ -67,8 +68,8 @@
   <button class="stage-index label" type="button" data-index tabindex="-1">Index</button>
 
   <ul class="stage-links label" lang="en">
-    <li><a class="wipe" href="{{ site.Params.github }}" rel="me noopener" target="_blank">GitHub ↗</a></li>
-    <li><a class="wipe" href="mailto:{{ site.Params.email }}">Email</a></li>
+    {{ with site.Params.github }}<li><a class="wipe" href="{{ . }}" rel="me noopener" target="_blank">GitHub ↗</a></li>{{ end }}
+    {{ with site.Params.email }}<li><a class="wipe" href="mailto:{{ . }}">Email</a></li>{{ end }}
     <li><a class="wipe" href="{{ site.Home.RelPermalink }}index.xml">RSS</a></li>
   </ul>
 </div>

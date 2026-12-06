@@ -17,7 +17,7 @@
 
 @supports (color: oklch(from red l c h)) {
   .home.is-tinted {
-    --paper: oklch(from var(--photo, #121211) var(--tint-l) min(c, var(--tint-c)) h);
+    --paper: oklch(from var(--photo, #191d1a) var(--tint-l) min(c, var(--tint-c)) h);
   }
 }
 

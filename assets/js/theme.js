@@ -1,4 +1,4 @@
-// theme.js — Theme toggle and persistence. Dark (the darkroom) is the default;
+// theme.js — Theme toggle and persistence. Dark is the default;
 // a stored choice of "light" wins. Initial [data-theme] is set synchronously in
 // head.html to prevent FOUC.
 (() => {
@@ -14,7 +14,7 @@
       btn.setAttribute("aria-pressed", String(!dark));
       btn.setAttribute("aria-label", dark ? "切换到浅色主题" : "切换到深色主题");
     });
-    if (meta) meta.content = dark ? "#121211" : "#ebeae6";
+    if (meta) meta.content = dark ? "#191d1a" : "#eceff4";
   };
 
   document.addEventListener("click", (e) => {

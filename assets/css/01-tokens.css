@@ -1,26 +1,23 @@
 /* ============================================================
-   01 — DESIGN TOKENS
-   A darkroom: near-black walls, off-white ink, and the
-   photographs as the only colour. Dark is the default;
-   [data-theme="light"] is the gallery-wall alternate.
+   Deep green-black dark palette and Nord-inspired light palette.
    ============================================================ */
 
 :root {
-  --paper: #121211;
-  --paper-raised: #1b1b19;
-  --ink: #ecebe6;
-  --ink-prose: #d3d2cc;
-  --ink-2: #a8a7a0;
-  --ink-3: #807f79;
-  --line: rgba(236, 235, 230, 0.11);
-  --line-2: rgba(236, 235, 230, 0.24);
-  --code-bg: #1a1a18;
-  --selection: rgba(236, 235, 230, 0.2);
+  --paper: #191d1a;
+  --paper-raised: #252a26;
+  --ink: #e1e7df;
+  --ink-prose: #d0d9d0;
+  --ink-2: #c1cec2;
+  --ink-3: #a9b9ad;
+  --line: rgba(225, 231, 223, 0.14);
+  --line-2: rgba(225, 231, 223, 0.28);
+  --code-bg: #141915;
+  --selection: rgba(143, 176, 151, 0.3);
 
   /* a photograph at rest in the strip */
   --dim: grayscale(1) brightness(0.5) contrast(0.92);
   /* the room, tinted by the open photograph (see 07-home) */
-  --tint-l: 0.21;
+  --tint-l: 0.23;
   --tint-c: 0.04;
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
@@ -56,16 +53,16 @@
 }
 
 [data-theme="light"] {
-  --paper: #ebeae6;
-  --paper-raised: #f5f4f1;
-  --ink: #151514;
-  --ink-prose: #262624;
-  --ink-2: #55544f;
-  --ink-3: #696863;
-  --line: rgba(21, 21, 20, 0.12);
-  --line-2: rgba(21, 21, 20, 0.26);
-  --code-bg: #e1e0db;
-  --selection: rgba(21, 21, 20, 0.14);
+  --paper: #eceff4;
+  --paper-raised: #e5e9f0;
+  --ink: #2e3440;
+  --ink-prose: #3b4252;
+  --ink-2: #434c5e;
+  --ink-3: #4c566a;
+  --line: rgba(46, 52, 64, 0.15);
+  --line-2: rgba(46, 52, 64, 0.3);
+  --code-bg: #d8dee9;
+  --selection: rgba(94, 129, 172, 0.25);
 
   --dim: grayscale(1) brightness(1.06) opacity(0.5);
   --tint-l: 0.885;

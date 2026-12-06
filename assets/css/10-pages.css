@@ -84,8 +84,7 @@
   max-width: 44rem;
 }
 
-.page-about .sec-text,
-.page-about .sec-note {
+.page-about .sec-text {
   font-size: var(--text-lg);
   line-height: 1.65;
   color: var(--ink-prose);

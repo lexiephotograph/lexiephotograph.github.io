@@ -1,0 +1,20 @@
+{{- $page := . -}}
+{{- $url := "" -}}
+{{- with $page.Params.cover -}}
+  {{- $cover := . -}}
+  {{- if or (hasPrefix $cover "https://") (hasPrefix $cover "http://") -}}
+    {{- $url = $cover -}}
+  {{- else if and (hasPrefix $cover "/") (not (hasPrefix $cover "//")) -}}
+    {{- $url = relURL $cover -}}
+  {{- else if or (hasPrefix $cover "//") (findRE `^[A-Za-z][A-Za-z0-9+.-]*:|(^|/)\.\.(/|$)` $cover) -}}
+    {{- errorf "%s: invalid cover %q" $page.RelPermalink $cover -}}
+  {{- else -}}
+    {{- $resource := $page.Resources.Get $cover -}}
+    {{- if and $resource (eq $resource.ResourceType "image") -}}
+      {{- $url = $resource.RelPermalink -}}
+    {{- else -}}
+      {{- errorf "%s: cover %q must name an image in the article directory" $page.RelPermalink $cover -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

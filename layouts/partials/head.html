@@ -6,17 +6,17 @@
 {{ $desc := site.Params.description }}
 {{ with .Description }}{{ $desc = . }}{{ else }}{{ with .Summary }}{{ $desc = . | plainify | truncate 140 }}{{ end }}{{ end }}
 {{ $isPost := and .IsPage (eq .Section "posts") }}
-{{ $image := "/images/covers/default.png" }}
-{{ with .Params.cover }}{{ $image = . }}{{ end }}
+{{ $image := "/images/covers/default.jpg" }}
+{{ with (partial "post-cover.html" .) }}{{ $image = . }}{{ end }}
 {{ $card := "summary" }}
 {{ if .IsHome }}
   {{ with index (partialCached "photos.html" .) 0 }}
     {{ if not .sample }}{{ $image = (.md.Process "fill 1200x630 jpg q82").RelPermalink }}{{ $card = "summary_large_image" }}{{ end }}
   {{ end }}
 {{ end }}
-{{ if not (hasPrefix $image "http") }}{{ $image = $image | absURL }}{{ end }}
+{{ $image = $image | absURL }}
 <meta name="description" content="{{ $desc }}">
-<meta name="theme-color" content="#121211">
+<meta name="theme-color" content="#191d1a">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $title }}">
@@ -39,7 +39,7 @@
       if (localStorage.getItem("theme") === "light") t = "light";
     } catch (e) {}
     root.dataset.theme = t;
-    if (t === "light") document.querySelector('meta[name="theme-color"]').content = "#ebeae6";
+    if (t === "light") document.querySelector('meta[name="theme-color"]').content = "#eceff4";
   })();
 </script>
 {{ $css := resources.Match "css/*.css" | resources.Concat "css/bundle.css" | minify | fingerprint "sha512" }}
@@ -56,18 +56,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "吴佳翮",
-  "alternateName": ["Jiahe Wu", "blueberrycongee"],
-  "url": "{{ site.BaseURL }}",
-  "jobTitle": "AI Engineer",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "ModelBest"
-  },
-  "sameAs": [
-    "https://github.com/blueberrycongee",
-    "mailto:lpageo@163.com"
-  ]
+  "name": {{ site.Params.author }},
+  "url": {{ site.BaseURL }}
 }
 </script>
 {{ end }}

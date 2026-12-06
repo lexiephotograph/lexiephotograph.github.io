@@ -1,0 +1,14 @@
+# 首页短句和 About 内容；姓名、简介和联系方式在 hugo.toml 的 [params] 中。
+
+home:
+  # 首页姓名后的短句，留空时只显示姓名。
+  tagline: Photography
+
+about:
+  # 这段正文接在自我介绍的姓名之后，支持 Markdown。
+  bio: 
+  interests: 
+  job: 
+  education: 
+  now: 
+  # 项目和经历可添加多条。title 和 description 支持 Markdown。

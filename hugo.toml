@@ -1,5 +1,5 @@
-baseURL = "https://blueberrycongee.github.io/"
-title = "吴佳翮 · blueberrycongee"
+baseURL = ""
+title = "LexiePhotograph"
 defaultContentLanguage = "zh-cn"
 defaultContentLanguageInSubdir = false
 hasCJKLanguage = true
@@ -30,11 +30,11 @@ summaryLength = 40
   minifyOutput = true
 
 [params]
-  author = "吴佳翮"
-  handle = "blueberrycongee"
-  description = "AI Engineer — agent harnesses, reinforcement learning, and LLM infrastructure."
-  email = "lpageo@163.com"
-  github = "https://github.com/blueberrycongee"
+  author = "Lexie"
+  handle = ""
+  description = "Lexie 的个人主页"
+  email = ""
+  github = ""
 
 [imaging]
   resampleFilter = "catmullRom"

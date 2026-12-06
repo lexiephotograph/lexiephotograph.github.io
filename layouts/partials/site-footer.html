@@ -4,8 +4,8 @@
   <div class="footer-bar label">
     <p>© {{ now.Year }} {{ site.Params.author }}</p>
     <nav class="footer-links" aria-label="页脚链接" lang="en">
-      <a class="wipe" href="{{ site.Params.github }}" rel="me noopener" target="_blank">GitHub ↗</a>
-      <a class="wipe" href="mailto:{{ site.Params.email }}">Email</a>
+      {{ with site.Params.github }}<a class="wipe" href="{{ . }}" rel="me noopener" target="_blank">GitHub ↗</a>{{ end }}
+      {{ with site.Params.email }}<a class="wipe" href="mailto:{{ . }}">Email</a>{{ end }}
       <a class="wipe" href="{{ site.Home.RelPermalink }}index.xml">RSS</a>
     </nav>
   </div>

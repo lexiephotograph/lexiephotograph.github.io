@@ -10,105 +10,78 @@
   </header>
 
   {{ if eq $slug "about" }}
-    {{ $raw := .RawContent | replaceRE "\r" "" | strings.TrimSpace | replaceRE "^#[^\n]*" "" | strings.TrimSpace }}
-    {{ $parts := split $raw "\n## " }}
+    {{ $about := hugo.Data.profile.about }}
+    {{ $facts := slice (dict "label" "interests" "value" (default "" $about.interests)) (dict "label" "day job" "value" (default "" $about.job)) (dict "label" "education" "value" (default "" $about.education)) }}
+    {{ $facts = where $facts "value" "ne" "" }}
     <div class="page-body">
       <section class="page-sec grid">
         <h2 class="sec-title label">Profile</h2>
         <div class="sec-main">
-          {{ range split (index $parts 0 | strings.TrimSpace) "\n\n" }}
-            {{ $block := strings.TrimSpace . }}
-            {{ if hasPrefix $block "- " }}
-              <ul class="fact-list">
-                {{ range split $block "\n" }}
-                  {{ $item := strings.TrimSpace . | strings.TrimPrefix "- " }}
-                  {{ $kv := split $item ":" }}
-                  <li class="fact">
-                    {{ if gt (len $kv) 1 }}
-                      <span class="fact-k label">{{ index $kv 0 | strings.TrimSpace }}</span>
-                      <span class="fact-v">{{ delimit (after 1 $kv) ":" | strings.TrimSpace }}</span>
-                    {{ else }}
-                      <span class="fact-v">{{ $item }}</span>
-                    {{ end }}
-                  </li>
-                {{ end }}
-              </ul>
-            {{ else if $block }}
-              <div class="lede">{{ $block | markdownify }}</div>
-            {{ end }}
+          <div class="lede">{{ printf "我是 %s。%s" site.Params.author ($about.bio | default "") | markdownify }}</div>
+          {{ with $facts }}
+            <ul class="fact-list">
+              {{ range . }}
+                <li class="fact">
+                  <span class="fact-k label">{{ .label }}</span>
+                  <span class="fact-v">{{ .value }}</span>
+                </li>
+              {{ end }}
+            </ul>
           {{ end }}
         </div>
       </section>
 
-      {{ range $si, $sec := after 1 $parts }}
-        {{ $lines := split (strings.TrimSpace $sec) "\n" }}
-        {{ $name := index $lines 0 | strings.TrimSpace }}
-        {{ $body := delimit (after 1 $lines) "\n" | strings.TrimSpace }}
-        <section class="page-sec grid" id="{{ anchorize $name }}">
-          <h2 class="sec-title label">{{ $name }}</h2>
-          <div class="sec-main">
+      {{ with $about.now }}
+        <section class="page-sec grid" id="now">
+          <h2 class="sec-title label">now</h2>
+          <div class="sec-main sec-stack">
+            {{ range split . "\n\n" }}
+              {{ with strings.TrimSpace . }}<div class="sec-text">{{ . | markdownify }}</div>{{ end }}
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
 
-          {{ if or (eq $name "work") (eq $name "experience") }}
-            <div class="entry-list">
-              {{ range split (strings.TrimPrefix "### " $body) "\n### " }}
-                {{ $e := strings.TrimSpace . }}
-                {{ if $e }}
-                  {{ $el := split $e "\n" }}
-                  {{ $eblocks := split (delimit (after 1 $el) "\n" | strings.TrimSpace) "\n\n" }}
+      {{ range slice "work" "experience" }}
+        {{ $section := . }}
+        {{ with index $about $section }}
+          <section class="page-sec grid" id="{{ $section }}">
+            <h2 class="sec-title label">{{ $section }}</h2>
+            <div class="sec-main">
+              <div class="entry-list">
+                {{ range . }}
                   <div class="entry">
                     <div class="entry-head">
-                      <h3 class="entry-name">{{ index $el 0 | strings.TrimSpace | markdownify }}</h3>
-                      {{ with index $eblocks 0 }}{{ $meta := strings.TrimSpace . }}{{ if $meta }}<p class="entry-meta label">{{ $meta }}</p>{{ end }}{{ end }}
+                      <h3 class="entry-name">{{ .title | markdownify }}</h3>
+                      {{ with .meta }}<p class="entry-meta label">{{ . }}</p>{{ end }}
                     </div>
-                    {{ $desc := delimit (after 1 $eblocks) "\n\n" | strings.TrimSpace }}
-                    {{ if $desc }}<div class="entry-desc">{{ $desc | markdownify }}</div>{{ end }}
+                    {{ with .description }}<div class="entry-desc">{{ . | markdownify }}</div>{{ end }}
                   </div>
                 {{ end }}
-              {{ end }}
+              </div>
             </div>
+          </section>
+        {{ end }}
+      {{ end }}
 
-          {{ else if eq $name "now" }}
-            <div class="sec-stack">
-              {{ range split $body "\n\n" }}
-                {{ $b := strings.TrimSpace . }}
-                {{ if $b }}
-                  <div class="sec-text">{{ $b | markdownify }}</div>
-                {{ end }}
+      {{ if or site.Params.github site.Params.email }}
+        <section class="page-sec grid" id="contact">
+          <h2 class="sec-title label">contact</h2>
+          <div class="sec-main">
+            <ul class="contact-list">
+              {{ with site.Params.github }}
+                <li class="contact-row">
+                  <span class="contact-k label">github</span>
+                  <span class="contact-v"><a href="{{ . }}" rel="me noopener" target="_blank">{{ strings.TrimPrefix "https://" . }} ↗</a></span>
+                </li>
               {{ end }}
-            </div>
-
-          {{ else if eq $name "contact" }}
-            {{ range split $body "\n\n" }}
-              {{ $b := strings.TrimSpace . }}
-              {{ if hasPrefix $b "- " }}
-                <ul class="contact-list">
-                  {{ range split $b "\n" }}
-                    {{ $item := strings.TrimSpace . | strings.TrimPrefix "- " }}
-                    {{ $kv := split $item ":" }}
-                    {{ $k := index $kv 0 | strings.TrimSpace }}
-                    {{ $v := delimit (after 1 $kv) ":" | strings.TrimSpace }}
-                    <li class="contact-row">
-                      <span class="contact-k label">{{ $k }}</span>
-                      <span class="contact-v">
-                        {{- if findRE "@" $v -}}
-                          <a href="mailto:{{ $v }}">{{ $v }}</a>
-                        {{- else if findRE "^[\\w.\\-]+\\.[a-zA-Z]{2,}(/[\\w.\\-]+)*$" $v -}}
-                          <a href="https://{{ $v }}" rel="me noopener" target="_blank">{{ $v }} ↗</a>
-                        {{- else -}}
-                          {{ $v }}
-                        {{- end -}}
-                      </span>
-                    </li>
-                  {{ end }}
-                </ul>
-              {{ else if $b }}
-                <div class="sec-note">{{ $b | markdownify }}</div>
+              {{ with site.Params.email }}
+                <li class="contact-row">
+                  <span class="contact-k label">email</span>
+                  <span class="contact-v"><a href="mailto:{{ . }}">{{ . }}</a></span>
+                </li>
               {{ end }}
-            {{ end }}
-
-          {{ else }}
-            <div class="sec-body prose">{{ $body | markdownify }}</div>
-          {{ end }}
+            </ul>
           </div>
         </section>
       {{ end }}
