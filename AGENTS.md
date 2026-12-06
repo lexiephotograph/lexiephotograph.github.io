@@ -42,7 +42,7 @@ Lexie 的摄影与个人主页，Hugo 静态站，计划部署于 GitHub Pages�
 - `assets/js/*.js` — 同样 concat；全部是渐进增强，禁 JS 必须可用，`prefers-reduced-motion` 必须降级
 - 首页舞台 = `07-home.css` + `assets/js/strip.js`：无 JS 时是一行可横向滚动的链接；`strip.js` 加上 `.is-live` 后接管全部定位。每一格是固定 100×100 的盒子，位置和尺寸全靠 `transform`，内容在盒内反向缩放——逐帧只改 transform，别在 tick 里写 width/height/left 或读布局。两种姿态由 `z` 插值：index（全部是细条，连续滚动）和 view（一格展开）。落地时自述卡展开；**滚轮、触控板、鼠标拖动永远作用在 index 上**——有格子展开时先收回再连续滚动，不要做成"一次翻一格"的分页（触控板惯性会被截断，手感很差）；逐格翻看只留给方向键和触摸滑动
 - 舞台手感的几条硬规矩：运动中用亚像素坐标、静止时才对齐设备像素；循环休眠后第一帧的 `dt` 固定为一帧（否则每次起步都会跳一下）；大图只在运动平静后、用 `decode()` 解码完再整个替换元素，收回后换回小图
-- 明/暗主题：`html[data-theme]`，默认墨绿炭黑，浅色为 Nord 风格；不跟随系统，用户选择保存在 `localStorage`。`head.html` 内联脚本预初始化（勿移到 defer JS 里，会 FOUC）；调整背景时同步更新 `head.html` 和 `assets/js/theme.js` 中的浏览器主题色
+- 明/暗主题：`html[data-theme]`，深色为墨绿炭黑，浅色为 Nord 风格。默认跟随系统并响应系统主题变化，手动选择保存在 `localStorage`，切回系统当前的主题会恢复跟随。`head.html` 内联脚本预初始化（勿移到 defer JS 里，会 FOUC）；调整背景时同步更新 `head.html` 和 `assets/js/theme.js` 中的浏览器主题色
 
 ## 约定
 

@@ -34,12 +34,16 @@
   (() => {
     const root = document.documentElement;
     root.classList.replace("no-js", "js");
-    let t = "dark";
+    let preference;
     try {
-      if (localStorage.getItem("theme") === "light") t = "light";
+      preference = localStorage.getItem("theme");
     } catch (e) {}
-    root.dataset.theme = t;
-    if (t === "light") document.querySelector('meta[name="theme-color"]').content = "#eceff4";
+    if (preference === "light" || preference === "dark") {
+      root.dataset.themePreference = preference;
+    }
+    const theme = root.dataset.themePreference || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = theme;
+    if (theme === "light") document.querySelector('meta[name="theme-color"]').content = "#eceff4";
   })();
 </script>
 {{ $css := resources.Match "css/*.css" | resources.Concat "css/bundle.css" | minify | fingerprint "sha512" }}
